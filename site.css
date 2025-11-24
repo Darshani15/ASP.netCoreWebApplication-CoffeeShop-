@@ -1,0 +1,184 @@
+/* 🌿 Base layout */
+html {
+    font-size: 14px;
+}
+
+@media (min-width: 768px) {
+    html {
+        font-size: 16px;
+    }
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(to right, #fff3e0, #ffe0b2);
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Keep footer at bottom */
+main {
+    flex: 1;
+    padding-bottom: 40px; /* Prevent overlap with footer */
+}
+
+/* ☕ Brown text */
+.text-brown {
+    color: #5a3e2b !important;
+}
+
+/* 🌸 Card styles */
+.card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border: none;
+    border-radius: 1rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    background: #fffaf2;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.card img {
+    height: 250px;
+    object-fit: cover;
+    border-top-left-radius: 1rem;
+    border-top-right-radius: 1rem;
+}
+
+/* 🧡 Buttons (General) */
+.btn {
+    border-radius: 50px;
+    padding: 10px 25px;
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+}
+
+/* ☕ Brown button (Add to Cart / Remove / Checkout) */
+.btn-brown {
+    background-color: #6f4e37;
+    color: #fff;
+    border: none;
+    border-radius: 50px;
+    padding: 10px 25px;
+    transition: all 0.3s ease;
+    box-shadow: 0 3px 10px rgba(111, 78, 55, 0.2);
+}
+
+.btn-brown:hover {
+    background-color: #8b5a2b;
+    box-shadow: 0 5px 15px rgba(111, 78, 55, 0.4);
+    transform: translateY(-2px);
+    color: #fff;
+}
+
+/* 🧋 Table styling for Cart page */
+.table {
+    border-radius: 10px;
+    overflow: hidden;
+    background-color: #fff;
+}
+
+.table thead {
+    background: #fff3e0;
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+.table tbody tr:hover {
+    background: #fff8e1;
+    transition: 0.3s;
+}
+
+/* 🎨 Home hero section */
+.home-hero {
+    background: linear-gradient(135deg, #ffe0b2, #ffcc80, #ffe8cc);
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    flex-direction: column;
+    padding: 60px 20px;
+}
+
+/* ✨ Headings */
+.home-hero h1 {
+    font-size: 3rem;
+    font-weight: 800;
+    color: #5a3e2b;
+    text-shadow: 2px 2px 8px rgba(111, 78, 55, 0.3);
+}
+
+/* 🌈 Highlighted gradient text */
+.highlight-text {
+    background: linear-gradient(to right, #a0522d, #d2691e);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* 💫 Animate the heading */
+.animate-text {
+    animation: fadeInUp 1.2s ease-out;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ☕ Beautiful hero button */
+.hero-btn {
+    background-color: #6f4e37;
+    color: #fff;
+    border-radius: 50px;
+    padding: 12px 40px;
+    font-size: 1.2rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(111, 78, 55, 0.4);
+}
+
+.hero-btn:hover {
+    background-color: #8b5a2b;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(111, 78, 55, 0.5);
+    color: #fff;
+}
+
+/* 🌿 Footer */
+footer.footer {
+    background: linear-gradient(to right, #6f4e37, #a0522d);
+    color: #fff;
+    border-top: none !important;
+    text-align: center;
+    padding: 15px 0;
+    font-size: 0.95rem;
+    box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.2);
+    margin-top: auto;
+}
+
+footer.footer a {
+    color: #ffcc80;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+footer.footer a:hover {
+    text-decoration: underline;
+    color: #ffe8cc;
+}

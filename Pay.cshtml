@@ -1,0 +1,38 @@
+@{
+    ViewData["Title"] = "Payment";
+}
+
+<div class="container mt-5 text-center">
+
+    <h2 class="mb-4">💳 Secure Payment</h2>
+
+    <p>Total Amount: <strong>₹@ViewBag.Amount</strong></p>
+
+    <button id="rzp-button" class="btn btn-success px-4 mt-3">
+        Pay Now
+    </button>
+
+</div>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+<script>
+    document.getElementById("rzp-button").onclick = function (e) {
+        var options = {
+            "key": "rzp_test_YourKeyHere",
+            "amount": "@(Convert.ToInt32(Convert.ToDecimal(ViewBag.Amount) * 100))",
+            "currency": "INR",
+            "name": "CoffeeShop",
+            "description": "Order Payment",
+            "handler": function (response) {
+                window.location.href = "/Payment/PaymentSuccess?paymentId=" + response.razorpay_payment_id;
+            },
+            "theme": {
+                "color": "#5c3317"
+            }
+        };
+        var rzp = new Razorpay(options);
+        rzp.open();
+        e.preventDefault();
+    }
+</script>

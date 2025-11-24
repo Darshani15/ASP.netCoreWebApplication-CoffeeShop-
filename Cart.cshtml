@@ -1,0 +1,42 @@
+@model List<CoffeeShopApp.Models.CartItem>
+
+@{
+    ViewData["Title"] = "Your Cart";
+    decimal total = Model.Sum(i => i.Total);
+}
+
+<div class="container mt-5">
+    <h2 class="text-center mb-4">🛒 Your Cart</h2>
+    @if (Model.Count == 0)
+    {
+        <div class="alert alert-warning text-center">Your cart is empty!</div>
+    }
+    else
+    {
+        <table class="table table-bordered table-striped">
+            <thead class="table-dark">
+                <tr>
+                    <th>Coffee</th>
+                    <th>Quantity</th>
+                    <th>Price</th>
+                    <th>Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.CoffeeName</td>
+                        <td>@item.Quantity</td>
+                        <td>₹@item.Price</td>
+                        <td>₹@item.Total</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+        <div class="text-end">
+            <h4>Total: ₹@total</h4>
+            <a href="@Url.Action("Checkout", "Coffee")" class="btn btn-success mt-3">Checkout</a>
+        </div>
+    }
+</div>

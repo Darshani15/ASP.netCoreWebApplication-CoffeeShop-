@@ -1,0 +1,12 @@
+@{
+    ViewData["Title"] = "Payment Success";
+}
+
+<div class="container mt-5 text-center">
+    <h2 class="text-success mb-3">🎉 Payment Successful!</h2>
+
+    <p>Your payment ID:</p>
+    <h4 class="text-primary">@ViewBag.PaymentId</h4>
+
+    <a href="/Coffee/Index" class="btn btn-primary mt-3 px-4">Back to Menu</a>
+</div>

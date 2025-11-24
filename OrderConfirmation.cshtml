@@ -1,0 +1,28 @@
+@model CoffeeShopApp.Models.Order
+
+@{
+    ViewData["Title"] = "Order Confirmation";
+}
+
+<div class="container mt-5 text-center">
+
+    <h2 class="text-success fw-bold mb-4">🎉 Order Placed Successfully!</h2>
+
+    <p class="fs-5">Thank you, <strong>@Model.CustomerName</strong>!</p>
+
+    <p class="fs-5">
+        You ordered: <strong>@Model.CoffeeName</strong> (x @Model.Quantity)
+    </p>
+
+    <p class="fs-5">
+        Total Amount: <strong>₹@Model.TotalPrice</strong>
+    </p>
+
+    <p class="text-muted mt-2">
+        Order Date: @Model.OrderDate.ToString("dd MMM yyyy, hh:mm tt")
+    </p>
+
+    <a href="/Coffee/Index" class="btn btn-primary mt-4 px-4 py-2">
+        Back to Menu
+    </a>
+</div>
